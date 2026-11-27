@@ -35,6 +35,30 @@ use super::MatrixError;
 /// Subdirectory under the data dir holding the SDK's SQLite stores (§9.2).
 const MATRIX_STORE_SUBDIR: &str = "matrix";
 
+/// Delete the SDK's local stores so a fresh login starts clean.
+///
+/// Each OAuth login creates a new device. The SDK's crypto store is bound to
+/// the account of the first login, so reusing it after a disconnect fails with
+/// "the account in the store doesn't match the account in the constructor".
+/// Call this only when no session is connected, and after the previous client
+/// has been dropped. A missing directory is not an error.
+///
+/// # Errors
+///
+/// Returns [`MatrixError::ClientBuild`] if the directory exists but cannot be
+/// removed.
+pub fn reset_store(data_dir: &str) -> Result<(), MatrixError> {
+    let store_path = Path::new(data_dir).join(MATRIX_STORE_SUBDIR);
+    match std::fs::remove_dir_all(&store_path) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(MatrixError::ClientBuild(format!(
+            "could not reset store dir {}: {e}",
+            store_path.display()
+        ))),
+    }
+}
+
 /// Build a `matrix-sdk` [`Client`] with a passphrase-protected SQLite store.
 ///
 /// The store lives at `{data_dir}/matrix`; the passphrase is the operator's
@@ -319,6 +343,22 @@ mod tests {
     use std::collections::HashMap;
 
     const PASS: &str = "startup-passphrase";
+
+    #[test]
+    fn reset_store_removes_existing_store_and_tolerates_missing() {
+        // Arrange
+        let dir = std::env::temp_dir().join(format!("botrix-reset-{}", std::process::id()));
+        let store = dir.join(MATRIX_STORE_SUBDIR);
+        std::fs::create_dir_all(&store).unwrap();
+        std::fs::write(store.join("matrix-sdk-crypto.sqlite3"), b"x").unwrap();
+        let data_dir = dir.to_str().unwrap();
+
+        // Act + Assert
+        reset_store(data_dir).unwrap();
+        assert!(!store.exists());
+        reset_store(data_dir).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     fn config_with_destinations() -> Config {
         let mut destinations = HashMap::new();

@@ -179,6 +179,11 @@ pub async fn connect(
     // Build a fresh client and keep it in the shared handle: the SDK stores
     // PKCE/CSRF state in it, so the callback must use this same instance.
     let homeserver = state.config.matrix.homeserver.clone();
+    // Drop any earlier client and wipe the old device's crypto store: a new
+    // login gets a new device ID, which the old store would reject.
+    state.matrix.deactivate().await;
+    client::reset_store(&state.data_dir)
+        .map_err(|e| connect_error(&state, "resetting the Matrix store", e))?;
     let client = client::build_client(&state.data_dir, &homeserver, &state.crypto_passphrase)
         .await
         .map_err(|e| connect_error(&state, "building the Matrix client", e))?;
