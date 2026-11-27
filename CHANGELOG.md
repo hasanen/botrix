@@ -7,14 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-27
+
 ### Added
 
 - Documentation examples for using secrets in trigger headers: a Bearer token, an API key header, HTTP Basic authentication, and several secrets in one trigger. The page also lists the rules and what happens on common mistakes.
 
 ### Fixed
+- Reconnecting a Matrix account after a disconnect no longer fails with "the account in the store doesn't match the account in the constructor". Each login creates a new device, so Botrix now clears the old Matrix store before starting a login. You need to enter the recovery key again after reconnecting.
 
 - The documentation site no longer drops `{{secret:NAME}}` placeholders. Jekyll treated them as template tags and rendered them as empty text, so examples showed `Authorization: "Bearer "`. A test now fails if a docs page uses template syntax outside a raw block.
 
+### Security
+- Updated `url` to 2.5.9 (RUSTSEC-2026-0592, stack overflow in `Url::origin()` on nested `blob:` URLs) and `cookie` to 0.18.3 (RUSTSEC-2026-0594, repeated private cookie nonces in forked processes).
 ## [1.0.0] - 2026-11-11
 
 ### Added
@@ -70,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Secrets are redacted from `Debug` output of credential-bearing types.
 - The 64 KiB body limit is enforced on API routes.
 
-[Unreleased]: https://github.com/hasanen/botrix/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/hasanen/botrix/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/hasanen/botrix/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/hasanen/botrix/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/hasanen/botrix/releases/tag/v0.1.0

@@ -531,7 +531,7 @@ dependencies = [
 
 [[package]]
 name = "botrix-common"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -540,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "botrix-frontend"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "botrix-common",
  "console_error_panic_hook",
@@ -557,7 +557,7 @@ dependencies = [
 
 [[package]]
 name = "botrix-server"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "aes-gcm 0.11.1",
  "anyhow",

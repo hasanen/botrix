@@ -24,7 +24,7 @@ The admin web UI, shown with the example config.
 
 ## Project status
 
-Botrix is at v1.0.0 and carries messages in both directions. Inbound: webhook intake and templating, the delivery queue with retries, and end-to-end-encrypted room delivery (after a one-time recovery-key import). Outbound: command triggers that call your webhooks from a Matrix room. It also has the admin web UI, connecting a Matrix account over OAuth, and the container image. Connecting a Matrix account needs a homeserver running [Matrix Authentication Service](https://matrix-org.github.io/matrix-authentication-service/) and Botrix reachable at an HTTPS URL — see the [Matrix setup guide](https://hasanen.github.io/botrix/matrix-setup).
+Botrix is at v1.0.1 and carries messages in both directions. Inbound: webhook intake and templating, the delivery queue with retries, and end-to-end-encrypted room delivery (after a one-time recovery-key import). Outbound: command triggers that call your webhooks from a Matrix room. It also has the admin web UI, connecting a Matrix account over OAuth, and the container image. Connecting a Matrix account needs a homeserver running [Matrix Authentication Service](https://matrix-org.github.io/matrix-authentication-service/) and Botrix reachable at an HTTPS URL — see the [Matrix setup guide](https://hasanen.github.io/botrix/matrix-setup).
 
 ## Quick start
 
